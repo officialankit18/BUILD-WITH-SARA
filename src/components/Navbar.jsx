@@ -92,7 +92,7 @@ const Navbar = () => {
               }}
               className="w-full mt-3 px-4 py-2 bg-gradient-to-r from-primary to-secondary text-white rounded-full font-semibold text-sm disabled:opacity-70"
             >
-              {user ? 'Logout' : 'Login with Google'}
+              {user ? 'Logout' : 'Login'}
             </button>
           </motion.div>
         )}
