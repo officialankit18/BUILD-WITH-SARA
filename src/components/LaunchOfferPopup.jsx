@@ -1,3 +1,4 @@
+import { price } from './pricing';
 import React, { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { doc, getDoc, serverTimestamp, setDoc } from 'firebase/firestore';
@@ -27,10 +28,7 @@ const LaunchOfferPopup = () => {
   const [claiming, setClaiming] = useState(false);
   const [error, setError] = useState('');
 
-  useEffect(() => {
-    const timer = setTimeout(() => setIsOpen(true), 700);
-    return () => clearTimeout(timer);
-  }, []);
+
 
   useEffect(() => {
     if (!isOpen || loading || !user) return;
@@ -109,6 +107,7 @@ const LaunchOfferPopup = () => {
 
   return (
     <AnimatePresence>
+      {!isOpen && <div className="bg-stone-50 text-center py-3"><button className="underline font-semibold p-2" onClick={() => setIsOpen(true)}>View the launch discount</button></div>}
       {isOpen && (
         <motion.div
           initial={{ opacity: 0 }}
@@ -153,7 +152,7 @@ const LaunchOfferPopup = () => {
                 <div className="rounded-3xl border border-primary/20 bg-gradient-to-br from-white via-pink-50 to-purple-50 p-5 shadow-glass">
                   <h2 className="mb-2 text-2xl font-black text-gray-900">Congratulations!</h2>
                   <p className="mb-5 text-sm leading-6 text-gray-600">
-                    You have unlocked an exclusive <strong>₹249 OFF</strong> launch offer from Build With Sara.
+                    You have unlocked an exclusive <strong>{price(249)} off</strong> launch offer from Build With Sara.
                   </p>
 
                   <div className="mb-5 rounded-2xl border-2 border-dashed border-primary/30 bg-white/80 p-4">
@@ -181,7 +180,7 @@ const LaunchOfferPopup = () => {
                   Exclusive Launch Offer
                 </h2>
                 <p className="mb-2 text-lg font-black text-gray-900">
-                  First 50 Customers Get <span className="gradient-text">₹249 OFF</span>
+                  First 50 Customers Get <span className="gradient-text">{price(249)} off</span>
                 </p>
                 <p className="mx-auto mb-6 max-w-sm text-sm leading-6 text-gray-600">
                   Limited-time offer for early clients building their online presence with Build With Sara.

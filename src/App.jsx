@@ -6,12 +6,12 @@ import WhatWeProvide from './components/WhatWeProvide';
 import PortfolioImportance from './components/PortfolioImportance';
 import Footer from './components/Footer';
 import BackgroundMusic from './components/BackgroundMusic';
-import TemplateExplorer from './components/TemplateExplorer';
+const TemplateExplorer = React.lazy(() => import('./components/TemplateExplorer'));
 import LaunchOfferPopup from './components/LaunchOfferPopup';
-import AdminDashboard from './components/AdminDashboard';
-import LegalPage from './components/LegalPage';
+const AdminDashboard = React.lazy(() => import('./components/AdminDashboard'));
+const LegalPage = React.lazy(() => import('./components/LegalPage'));
 
-function App() {
+function Site() {
   const [explorerOpen, setExplorerOpen] = useState(false);
   const isAdminPage = window.location.pathname === '/admin';
   const isPrivacyPage = window.location.pathname === '/privacy';
@@ -33,15 +33,18 @@ function App() {
     <div className="w-full min-h-screen bg-white overflow-x-hidden">
       <Navbar onExplore={() => setExplorerOpen(true)} />
       <Hero onExplore={() => setExplorerOpen(true)} />
+      <LaunchOfferPopup />
       <PortfolioTemplates />
       <WhatWeProvide />
       <PortfolioImportance />
       <Footer />
       <BackgroundMusic />
-      <LaunchOfferPopup />
-      <TemplateExplorer isOpen={explorerOpen} onClose={() => setExplorerOpen(false)} />
+
+      {explorerOpen && <React.Suspense fallback={null}><TemplateExplorer isOpen onClose={() => setExplorerOpen(false)} /></React.Suspense>}
     </div>
   );
 }
 
-export default App;
+export default function App() {
+  return <React.Suspense fallback={<p className="p-6">Loading…</p>}><Site /></React.Suspense>;
+}

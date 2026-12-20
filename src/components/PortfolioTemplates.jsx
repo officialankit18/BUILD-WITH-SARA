@@ -5,68 +5,8 @@ import { collection, addDoc, serverTimestamp } from 'firebase/firestore';
 import { db } from '../firebase';
 import { useAuth } from '../auth/AuthContext';
 
-const templates = [
-  {
-    id: 1,
-    title: 'Quality Analyst Portfolio',
-    profession: 'AI Assistant Portfolio',
-    image: '/templates/qa-portfolio.png',
-    demoUrl: 'https://himanshusinghparmar.info/',
-    color: '#1e3a8a',
-    originalPrice: 4000,
-    offerPrice: 2000,
-    delivery: '3–4 Days',
-    features: ['AI Assistant', 'Process Optimization', 'Quality Assurance Audits', 'Team Performance Management', 'Compliance Auditing', 'Sales & Revenue Growth'],
-  },
-  {
-    id: 2,
-    title: 'Corporate Trainer & Coach',
-    profession: 'Trainer & Leadership Coach',
-    image: '/templates/corporate-trainer.png',
-    demoUrl: 'https://templatessara.netlify.app/index1',
-    color: '#6366f1',
-    originalPrice: 3000,
-    offerPrice: 1500,
-    delivery: '3–4 Days',
-    features: ['Interactive Learning Guides', 'Executive Coaching Modules', 'Training Programs Grid', 'Journey Timeline', 'Testimonials Carousel', 'Client Intake Form'],
-  },
-  {
-    id: 3,
-    title: 'HR & People Operations',
-    profession: 'HR Consultant & Specialist',
-    image: '/templates/hr-portfolio.png',
-    demoUrl: 'https://templatessara.netlify.app/index2',
-    color: '#6d28d9',
-    originalPrice: 3000,
-    offerPrice: 1500,
-    delivery: '3–4 Days',
-    features: ['Candidate Sourcing Setup', 'Onboarding Workflows', 'Performance Calibration Guides', 'Talent Acquisition Stats', 'Professional Journey Panel', 'Consultation CTA'],
-  },
-  {
-    id: 4,
-    title: 'Business Trainer Portfolio',
-    profession: 'L&D Specialist & Business Trainer',
-    image: '/templates/business-trainer.png',
-    demoUrl: 'https://templatessara.netlify.app/index3',
-    color: '#007CC3',
-    originalPrice: 3000,
-    offerPrice: 1500,
-    delivery: '3–4 Days',
-    features: ['Agile Transformation Modules', 'Career Highlights Timeline', 'Core L&D Skills Showcase', 'Instructional Design Details', 'Client Consultation Form', 'Clean Modern Layout'],
-  },
-  {
-    id: 5,
-    title: 'Executive Manager Portfolio',
-    profession: 'Executive & Business Manager',
-    image: '/templates/executive-manager.png',
-    demoUrl: 'https://templatessara.netlify.app/index4',
-    color: '#764ba2',
-    originalPrice: 3000,
-    offerPrice: 1500,
-    delivery: '3–4 Days',
-    features: ['Executive Leadership Stats', 'Core Management Skills', 'Corporate Timeline Layout', 'Achievements Showcase', 'Interactive Skill Meters', 'Lead Form'],
-  },
-];
+import { templates } from './catalog';
+import { price } from './pricing';
 
 /* ───────── Template Detail Modal ───────── */
 function TemplateDetailModal({ template, onClose, onBuild }) {
@@ -92,7 +32,7 @@ function TemplateDetailModal({ template, onClose, onBuild }) {
 
         {/* Preview Image */}
         <div className="relative h-52 sm:h-64 overflow-hidden rounded-t-3xl">
-          <img src={t.image} alt={t.title} className="w-full h-full object-cover" />
+          <img loading="lazy" decoding="async" src={t.image} alt={t.title} className="w-full h-full object-cover" />
           <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
           <div className="absolute bottom-4 left-5">
             <span className="px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider text-white" style={{ background: t.color }}>{t.profession}</span>
@@ -103,7 +43,7 @@ function TemplateDetailModal({ template, onClose, onBuild }) {
         <div className="p-5 sm:p-6 space-y-5">
           {/* Pricing Card */}
           <div className="relative rounded-2xl border-2 border-primary/30 bg-gradient-to-br from-pink-50 via-white to-purple-50 p-5 overflow-hidden">
-            <div className="absolute top-3 right-3 flex items-center gap-2">
+            <div className="hidden">
               <div className="px-3 py-1 rounded-full bg-gray-900 text-white text-[10px] font-black uppercase tracking-wider flex items-center gap-1">
                 <Sparkles size={10} /> AI
               </div>
@@ -111,14 +51,14 @@ function TemplateDetailModal({ template, onClose, onBuild }) {
                 <Tag size={10} /> Offer
               </div>
             </div>
-            <div className="flex items-end gap-3 mb-4">
-              <span className="text-4xl font-black text-gray-900">₹{t.offerPrice}</span>
-              <span className="text-lg text-gray-400 line-through font-semibold mb-1">₹{t.originalPrice}</span>
+            <div className="flex flex-wrap items-end gap-3 mb-4">
+              <span className="text-2xl font-black text-gray-900">{price(t.offerPrice)}</span>
+              <span className="text-lg text-gray-400 line-through font-semibold mb-1">{price(t.originalPrice)}</span>
             </div>
             {/* Domain free */}
             <div className="flex items-center gap-2 bg-green-50 border border-green-200 rounded-xl px-3 py-2 mb-3">
               <Gift size={16} className="text-green-600" />
-              <span className="text-gray-500 text-sm line-through mr-1">Domain ₹300</span>
+              <span className="text-gray-500 text-sm line-through mr-1">Domain {price(300)}</span>
               <span className="text-green-600 font-black text-sm">FREE</span>
             </div>
             {/* Delivery */}
@@ -146,6 +86,7 @@ function TemplateDetailModal({ template, onClose, onBuild }) {
             <span>24/7 Support · Free Revisions · WhatsApp: +91 70074 95359</span>
           </div>
 
+          <a className="block rounded-xl bg-emerald-800 text-white text-center p-3 font-bold" target="_blank" rel="noopener noreferrer" href={`https://wa.me/917007495359?text=${encodeURIComponent("Hello Sara, I am interested in the " + t.title)}`}>Ask about this design on WhatsApp</a>
           {/* Action Buttons */}
           <div className="flex gap-3 pt-1">
             {t.demoUrl && (
@@ -251,7 +192,7 @@ function BuildFormModal({ template, onClose }) {
               <Sparkles size={18} className="text-primary" />
               <h3 className="text-lg font-bold text-gray-900">Build My Website</h3>
             </div>
-            <p className="text-xs text-gray-500 mb-5">Template: <strong>{template.title}</strong> · ₹{template.offerPrice}</p>
+            <p className="text-xs text-gray-500 mb-5">Template: <strong>{template.title}</strong> · {price(template.offerPrice)}</p>
 
             <form onSubmit={handleSubmit} className="space-y-3">
               <div>
@@ -326,7 +267,7 @@ const PortfolioTemplates = () => {
             </div>
             <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold mb-6 gradient-text">Portfolio Templates</h2>
             <p className="text-lg text-gray-600 max-w-2xl mx-auto">
-              Choose from our premium collection of industry-specific portfolio templates, expertly designed for your success.
+              Compare designs, explore a live demo and choose a starting point. USD estimates use ₹90 per US$1. Confirm your quote before ordering.
             </p>
           </motion.div>
 
@@ -341,32 +282,13 @@ const PortfolioTemplates = () => {
               >
                 {/* Image */}
                 <div className="relative h-48 sm:h-52 overflow-hidden bg-gray-100">
-                  <img src={t.image} alt={t.title} className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" />
+                  <img loading="lazy" decoding="async" src={t.image} alt={t.title} className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
                     <span className="px-5 py-2.5 bg-white/95 text-gray-900 rounded-full font-bold text-xs flex items-center gap-1.5 shadow-lg">
                       <ExternalLink size={13} /> View Details
                     </span>
                   </div>
                   {/* Price badge */}
-                  <div className="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-gray-900 text-white text-[10px] font-black shadow-md flex items-center gap-1">
-                    <Sparkles size={10} /> AI
-                  </div>
-                  <div className="absolute top-3 right-3 px-2.5 py-1 rounded-full bg-gradient-to-r from-primary to-secondary text-white text-[10px] font-black shadow-md">
-                    ₹{t.offerPrice}
-                  </div>
-                  <button
-                    type="button"
-                    onClick={(e) => {
-                      e.stopPropagation();
-                      handleBuild(t);
-                    }}
-                    className="absolute bottom-3 right-3 px-4 py-2 rounded-full bg-white text-primary text-xs font-black shadow-lg hover:bg-primary hover:text-white transition"
-                  >
-                    Get Now
-                  </button>
-                  <div className="absolute bottom-3 left-3 px-3 py-1 rounded-full bg-green-50 text-green-700 text-[10px] font-black shadow-sm">
-                    Offer
-                  </div>
                 </div>
 
                 {/* Info */}
@@ -383,11 +305,12 @@ const PortfolioTemplates = () => {
                     )}
                   </div>
                   <h3 className="text-lg font-bold text-gray-900 group-hover:text-primary transition-colors">{t.title}</h3>
-                  <div className="flex items-center gap-3 mt-3">
-                    <span className="text-xs text-gray-400 line-through">₹{t.originalPrice}</span>
-                    <span className="text-sm font-black text-primary">₹{t.offerPrice}</span>
+                  <div className="flex flex-wrap items-center gap-3 mt-3">
+                    <span className="text-xs text-gray-400 line-through">{price(t.originalPrice)}</span>
+                    <span className="text-sm font-black text-primary">{price(t.offerPrice)}</span>
                     <span className="text-[10px] font-bold text-green-600 bg-green-50 px-2 py-0.5 rounded-full">50% OFF</span>
                   </div>
+                  <button type="button" className="mt-4 font-bold text-primary py-2">View details →</button>
                 </div>
               </motion.div>
             ))}

@@ -2,53 +2,8 @@ import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { X, ExternalLink, ChevronLeft, Monitor, Tablet, Smartphone, Loader2 } from 'lucide-react';
 
-const templates = [
-  {
-    id: 1,
-    title: 'Quality Analyst Portfolio',
-    profession: 'AI Assistant Portfolio',
-    theme: 'Premium AI',
-    color: '#1e3a8a',
-    image: '/templates/qa-portfolio.png',
-    demoUrl: 'https://himanshusinghparmar.info/',
-  },
-  {
-    id: 2,
-    title: 'Corporate Trainer & Coach',
-    profession: 'Trainer & Leadership Coach',
-    theme: 'Indigo Purple',
-    color: '#6366f1',
-    image: '/templates/corporate-trainer.png',
-    demoUrl: 'https://templatessara.netlify.app/index1',
-  },
-  {
-    id: 3,
-    title: 'HR & People Operations',
-    profession: 'HR Consultant & Specialist',
-    theme: 'Warm Purple',
-    color: '#6d28d9',
-    image: '/templates/hr-portfolio.png',
-    demoUrl: 'https://templatessara.netlify.app/index2',
-  },
-  {
-    id: 4,
-    title: 'Business Trainer Portfolio',
-    profession: 'L&D Specialist & Business Trainer',
-    theme: 'Ocean Blue',
-    color: '#007CC3',
-    image: '/templates/business-trainer.png',
-    demoUrl: 'https://templatessara.netlify.app/index3',
-  },
-  {
-    id: 5,
-    title: 'Executive Manager Portfolio',
-    profession: 'Executive & Business Manager',
-    theme: 'Dark Gold/Violet',
-    color: '#764ba2',
-    image: '/templates/executive-manager.png',
-    demoUrl: 'https://templatessara.netlify.app/index4',
-  },
-];
+import { templates } from './catalog';
+import { price } from './pricing';
 
 const TemplateExplorer = ({ isOpen, onClose }) => {
   const [selected, setSelected] = useState(null);
@@ -83,7 +38,7 @@ const TemplateExplorer = ({ isOpen, onClose }) => {
                   onClick={() => setSelected(null)} 
                   className="flex items-center gap-1.5 text-gray-600 hover:text-gray-900 font-bold text-sm mr-4 shrink-0 transition"
                 >
-                  <ChevronLeft size={18} /> Back to Templates
+                  <ChevronLeft size={18} /> Back
                 </button>
                 
                 {/* Viewport Switcher */}
@@ -196,7 +151,7 @@ const TemplateExplorer = ({ isOpen, onClose }) => {
                     >
                       {/* Thumbnail Container */}
                       <div className="h-48 overflow-hidden relative bg-gray-100 border-b border-gray-100 shrink-0">
-                        <img 
+                        <img loading="lazy"
                           src={tpl.image} 
                           alt={tpl.title} 
                           className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" 
@@ -213,7 +168,7 @@ const TemplateExplorer = ({ isOpen, onClose }) => {
                         <div>
                           <div className="flex items-center gap-2 mb-1">
                             <div className="w-2.5 h-2.5 rounded-full" style={{ background: tpl.color }} />
-                            <span className="text-[10px] text-gray-400 font-bold uppercase tracking-wider">{tpl.theme}</span>
+                            <span className="text-[10px] text-gray-400 font-bold uppercase tracking-wider">{price(tpl.offerPrice)}</span>
                           </div>
                           <h3 className="font-bold text-gray-900 group-hover:text-primary transition-colors line-clamp-1">{tpl.title}</h3>
                           <p className="text-xs text-gray-500 font-medium line-clamp-1">{tpl.profession}</p>

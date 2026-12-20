@@ -25,11 +25,11 @@ const Navbar = () => {
             className="flex items-center gap-2 flex-shrink-0"
           >
             <img
-              src="/logo-sara.png"
+              src="/logo-sara.webp"
               alt="Build With Sara"
               className="h-9 w-9 object-contain"
             />
-            <span className="text-xl font-bold bg-gradient-to-r from-primary via-secondary to-accent bg-clip-text text-transparent whitespace-nowrap">
+            <span className="text-base sm:text-xl font-bold bg-gradient-to-r from-primary via-secondary to-accent bg-clip-text text-transparent whitespace-nowrap">
               Build With Sara
             </span>
           </motion.div>
@@ -50,12 +50,12 @@ const Navbar = () => {
           </div>
 
           {/* Right Section */}
-          <div className="flex items-center gap-4">
+          <div className="flex items-center gap-1 sm:gap-4">
             <AuthButton />
 
             {/* Mobile Menu Button */}
             <button
-              onClick={() => setIsOpen(!isOpen)}
+              aria-label="Toggle navigation" aria-expanded={isOpen} onClick={() => setIsOpen(!isOpen)}
               className="md:hidden p-2 text-gray-700 hover:text-primary"
             >
               {isOpen ? <X size={24} /> : <Menu size={24} />}

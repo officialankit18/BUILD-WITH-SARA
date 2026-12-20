@@ -59,7 +59,7 @@ const Footer = () => {
           >
             <div className="flex items-center gap-2 mb-4">
               <img
-                src="/logo-sara.png"
+                src="/logo-sara.webp"
                 alt="Build With Sara"
                 className="h-8 w-8"
               />

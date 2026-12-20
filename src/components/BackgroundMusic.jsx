@@ -7,50 +7,11 @@ const INITIAL_VOLUME = 0.2025;
 
 const BackgroundMusic = () => {
   const [isPlaying, setIsPlaying] = useState(false);
-  const [showPrompt, setShowPrompt] = useState(true);
+  const [showPrompt, setShowPrompt] = useState(false);
   const audioRef = useRef(null);
   const manuallyPausedRef = useRef(false);
 
-  useEffect(() => {
-    const playAudio = async () => {
-      if (audioRef.current && !isPlaying && !manuallyPausedRef.current) {
-        try {
-          audioRef.current.volume = INITIAL_VOLUME;
-          await audioRef.current.play();
-          setIsPlaying(true);
-          setShowPrompt(false);
-        } catch (err) {
-          // Autoplay blocked
-          setIsPlaying(false);
-        }
-      }
-    };
 
-    playAudio();
-
-    // Aggressive interaction listeners for mobile browsers
-    const handleInteraction = () => {
-      if (!isPlaying && !manuallyPausedRef.current) {
-        playAudio();
-      }
-      document.removeEventListener('click', handleInteraction);
-      document.removeEventListener('keydown', handleInteraction);
-      document.removeEventListener('touchstart', handleInteraction);
-      document.removeEventListener('scroll', handleInteraction);
-    };
-
-    document.addEventListener('click', handleInteraction);
-    document.addEventListener('keydown', handleInteraction);
-    document.addEventListener('touchstart', handleInteraction);
-    document.addEventListener('scroll', handleInteraction);
-
-    return () => {
-      document.removeEventListener('click', handleInteraction);
-      document.removeEventListener('keydown', handleInteraction);
-      document.removeEventListener('touchstart', handleInteraction);
-      document.removeEventListener('scroll', handleInteraction);
-    };
-  }, [isPlaying]);
 
   const toggleMusic = () => {
     if (audioRef.current) {
@@ -76,9 +37,9 @@ const BackgroundMusic = () => {
       <audio
         ref={audioRef}
         loop
-        autoPlay
+
         playsInline
-        preload="auto"
+        preload="none"
         style={{ display: 'none' }}
         src={MUSIC_SRC}
         onCanPlay={() => {

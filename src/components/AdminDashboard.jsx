@@ -1,3 +1,4 @@
+import { price } from './pricing';
 import React, { useEffect, useMemo, useState } from 'react';
 import { motion } from 'framer-motion';
 import { collection, doc, getDocs, serverTimestamp, updateDoc } from 'firebase/firestore';
@@ -268,7 +269,7 @@ const AdminDashboard = () => {
                           <p className="mt-1 text-sm font-semibold text-gray-500">{ticket.name || 'No name'} · {ticket.email || 'No email'}</p>
                         </div>
                         <div className="space-y-2 text-sm text-gray-600">
-                          <p>Discount: <strong>₹{ticket.discountAmount || 249}</strong></p>
+                          <p>Discount: <strong>{price(ticket.discountAmount || 249)}</strong></p>
                           <p>Valid for: {ticket.validFor || 'Personal portfolio website packages only'}</p>
                           <p>Claimed: {formatDate(ticket.createdAt)}</p>
                           {ticket.acceptedAt && <p>Accepted: {formatDate(ticket.acceptedAt)}</p>}
